@@ -712,7 +712,11 @@ if(b&&(mm>=16*60||q.tr.length)){if(b.bad)return{tone:'bad',ic:'alert',ey:'Dziś 
 const left=b.l-mm;return{tone:left<=30?'warn':'',ic:'moon',ey:'Dziś wieczorem',ti:'Do łóżka najpóźniej '+T(b.l),su:'Jutro pobudka o '+T(b.w)+'. Lepiej położyć się o '+T(b.i)+'.',cd:left>0?'za '+hm(left):'czas spać'}}
 if(q.tr.length)return{ic:'home',ey:'Koniec na dziś',ti:'Jutro bez wymuszonej pobudki',su:nc?'Następne zajęcia: '+shortDate(nc.date)+', '+T(nc.S)+' · '+nc.n:'Brak zajęć w najbliższym czasie'};
 return{ic:'sun',ey:'Dziś',ti:cur?'Trwa: '+nm(cur):'Wolne od zajęć',su:nc?'Następne zajęcia: '+shortDate(nc.date)+', '+T(nc.S)+' · '+nc.n:'Brak zajęć w najbliższym czasie'}}
-function updHero(){const el=$('hero');if(!el)return;const h=heroData();el.className='hero'+(h.tone?' '+h.tone:'');
+function previewData(s){const ts=I(today()),n=dd(s,ts),q=infoC(s),c=cls(s).filter(x=>!x.dim&&!x.cx).sort((a,b)=>a.S-b.S),cv=cal(s),b=bed(ts),mm=nowMin();
+const when='Plan na '+DL[wd(D(s))].toLowerCase(),sl=b&&b.l>mm?'Dziś do łóżka najpóźniej '+tm(b.l)+'.':'';
+if(!c.length)return{ic:'sun',ey:when,ti:cv?cv.t:'Bez zajęć',su:'Tego dnia nie masz zajęć.',cd:rel(n)};
+return{ic:'alarm',ey:when,ti:'Pobudka o '+T(q.wake),su:'Pierwsze zajęcia: '+c[0].n+', '+T(c[0].S)+' · '+c[0].r+'. Wyjście z domu o '+T(q.dep)+'.',cd:rel(n),nx:sl}}
+function updHero(){const el=$('hero');if(!el)return;const h=sel==I(today())?heroData():previewData(sel);el.className='hero'+(h.tone?' '+h.tone:'');
 $('hE').innerHTML=ic(h.ic)+'<span>'+h.ey+'</span>';$('hC').textContent=h.cd||'';$('hT').textContent=h.ti;$('hS').textContent=h.su||'';
 $('hBw').hidden=h.pct==null;const pc=Math.max(0,Math.min(1,h.pct||0))*100;requestAnimationFrame(()=>{const b=$('hB');if(b)b.style.width=pc+'%'});
 $('hN').hidden=!h.nx;$('hN').textContent=h.nx||''}
